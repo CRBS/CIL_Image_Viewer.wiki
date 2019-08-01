@@ -14,17 +14,25 @@ Example:
 ```
 {
   "cil_annotation_pgsql_db":"host=*** port=5432 dbname=cil_image_annotation_db user=*** password=****",
-  "image_service_auth":"*****",
-  "image_metadata_auth":******",
-  "image_service_prefix":"https://*****/*****/index.php",
   "users":[
   	{
   		"username":"***",
   		"password":"****",
   		"salt": "*****"
   	}
-  ],
-  "cdeep3m_result_service":"https://*****/*****/index.php/image_process_service/cdeep3m_result"
+  ]
 }
+
+```
+
+6. Create your PostgreSQL database 
+```
+CREATE DATABASE cil_image_annotation_db
+  WITH OWNER = ccdbd_dev
+       ENCODING = 'UTF8'
+       TABLESPACE = pg_default
+       LC_COLLATE = 'en_US.UTF-8'
+       LC_CTYPE = 'en_US.UTF-8'
+       CONNECTION LIMIT = -1;
 
 ```
