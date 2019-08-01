@@ -88,3 +88,35 @@ CREATE TABLE image_annotation
   CONSTRAINT image_annotation_pk PRIMARY KEY (id)
 )
 ```
+
+```
+CREATE TABLE image_annotation_history
+(
+  id bigint NOT NULL,
+  cil_id text,
+  z_index integer,
+  geo_json text,
+  update_timestamp timestamp without time zone,
+  CONSTRAINT image_annotation_history_pk PRIMARY KEY (id)
+)
+```
+
+8. Create database sequences
+```
+CREATE SEQUENCE cdeep3m_seq
+  INCREMENT 1
+  MINVALUE 1
+  MAXVALUE 9223372036854775807
+  START 1
+  CACHE 1;
+```
+
+
+```
+CREATE SEQUENCE general_sequence
+  INCREMENT 1
+  MINVALUE 1
+  MAXVALUE 9223372036854775807
+  START 3483
+  CACHE 1;
+```
