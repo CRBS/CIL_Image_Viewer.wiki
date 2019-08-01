@@ -36,3 +36,29 @@ CREATE DATABASE cil_image_annotation_db
        CONNECTION LIMIT = -1;
 
 ```
+
+7. Create tables
+```
+CREATE TABLE images
+(
+  id bigint NOT NULL,
+  image_id text,
+  max_z integer,
+  is_rgb boolean,
+  update_timestamp timestamp without time zone,
+  is_public boolean,
+  max_zoom integer,
+  init_lat integer,
+  init_lng integer,
+  init_zoom integer,
+  is_timeseries boolean DEFAULT false,
+  max_t integer,
+  x_pixel_offset bigint DEFAULT 0,
+  y_pixel_offset bigint DEFAULT 0,
+  original_file_location text,
+  max_x bigint,
+  max_y bigint,
+  CONSTRAINT image_id_pk PRIMARY KEY (id),
+  CONSTRAINT unique_image_id UNIQUE (image_id)
+)
+```
