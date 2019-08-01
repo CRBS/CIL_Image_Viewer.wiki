@@ -76,3 +76,15 @@ CREATE TABLE image_annotation_metadata
 )
 
 ```
+
+```
+CREATE TABLE image_annotation
+(
+  id bigint NOT NULL,
+  cil_id text,
+  z_index integer,
+  geo_json text,
+  update_timestamp timestamp without time zone,
+  CONSTRAINT image_annotation_pk PRIMARY KEY (id)
+)
+```
