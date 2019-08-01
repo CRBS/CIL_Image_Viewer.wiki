@@ -62,3 +62,17 @@ CREATE TABLE images
   CONSTRAINT unique_image_id UNIQUE (image_id)
 )
 ```
+
+```
+CREATE TABLE image_annotation_metadata
+(
+  id bigint NOT NULL,
+  cil_id text,
+  zindex integer,
+  object_id text,
+  description text,
+  update_time timestamp without time zone,
+  CONSTRAINT i_annotation_metadata_pk PRIMARY KEY (id)
+)
+
+```
